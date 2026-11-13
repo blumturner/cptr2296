@@ -1,7 +1,20 @@
-def preview_charge(member, tax_rate):
+from typing import TypedDict
+
+
+class Member(TypedDict):
+    name: str
+    plan: str
+    monthly_fee: float
+    active: bool
+    email: str
+
+def preview_charge(member: Member, tax_rate: float) -> float:
+    """Calculate a member's monthly charge after discount and tax."""
     amount = member["monthly_fee"]
+
     if member["plan"].lower() == "gold":
         amount = amount - (amount * 0.10)
+
     tax = amount * tax_rate
     return amount + tax
 
@@ -10,8 +23,15 @@ def old_money_format(amount):
     return "$" + format(amount, ".2f")
 
 
-def build_membership_report(members, include_inactive, max_rows, title, show_email, tax_rate, debug):
-    # This function creates a report and handles everything needed for reports.
+def build_membership_report(
+    members: list[Member],
+    include_inactive: bool,
+    max_rows: int,
+    title: str,
+    show_email: bool,
+    tax_rate: float,
+    debug: bool,
+) -> str:
     if max_rows == 0:
         max_rows = 99999
 
@@ -30,20 +50,13 @@ def build_membership_report(members, include_inactive, max_rows, title, show_ema
                 b = member["plan"].lower()
                 c = member["monthly_fee"]
 
-                if b == "gold":
-                    d = c * 0.10
-                else:
-                    d = 0
-
-                e = c - d
-                f = e * tax_rate
-                g = e + f
-                total = total + g
+                charge = preview_charge(member, tax_rate)
+                total = total + charge
 
                 if member["active"] is True:
                     active = active + 1
 
-                line = a + " | " + b + " | $" + format(g, ".2f")
+                line = a + " | " + b + " | $" + format(charge, ".2f")
                 if show_email is True:
                     line = line + " | " + member["email"]
                 lines.append(line)
@@ -60,7 +73,7 @@ def build_membership_report(members, include_inactive, max_rows, title, show_ema
     return report
 
 
-SAMPLE_MEMBERS = [
+SAMPLE_MEMBERS: list[Member] = [
     {"name": "Avery", "plan": "gold", "monthly_fee": 20.0, "active": True, "email": "avery@example.edu"},
     {"name": "Morgan", "plan": "basic", "monthly_fee": 12.0, "active": True, "email": "morgan@example.edu"},
     {"name": "Reese", "plan": "basic", "monthly_fee": 12.0, "active": False, "email": "reese@example.edu"},
