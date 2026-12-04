@@ -1,0 +1,55 @@
+**4. Initial AI Prompt**
+
+Create a small text-based dungeon adventure game in Python. The game should be inspired by Dungeons & Dragons and run in the terminal. The player should explore connected rooms, fight enemies using dice rolls, collect loot, and reach the exit to win.
+
+**Game Rules**
+The player starts with 20 health and an empty inventory.
+The dungeon contains five rooms: Entrance, Main Hall, Storage, Crypt, and Exit.
+The Entrance connects north to the Main Hall.
+The Main Hall connects south to the Entrance, west to Storage, east to the Crypt, and north to the Exit.
+All room connections work in both directions.
+The Main Hall contains a goblin with 8 health.
+The Crypt contains a skeleton with 10 health.
+The player cannot leave a room containing a living enemy.
+Player and enemy attacks use a d20.
+An attack hits when the roll is 10 or higher.
+Successful attacks use a d6 to determine damage.
+Enemies attack after the player attacks, even if the player misses, as long as the enemy is still alive.
+Defeated enemies have a 50% chance of dropping loot.
+Loot rolls use a random integer between 1 and 100, with a roll of 50 or lower producing loot.
+The goblin drops a gold coin, and the skeleton drops a silver ring if the loot roll succeeds.
+Defeated enemies cannot attack, respawn, or drop loot more than once.
+Health cannot fall below zero.
+The player wins by reaching the exit while alive.
+The player loses when their health reaches zero.
+
+**Player Commands**
+north, south, east, west: Move between connected rooms.
+look: Display the current room, its contents, and available directions.
+attack: Attack an enemy in the current room.
+inventory: Display collected loot.
+status: Display the player's health and location.
+help: Display available commands.
+quit: Exit the game.
+
+**Input and Output Requirements**
+The game must handle invalid commands, empty input, and unavailable directions without crashing or changing the player's state. Commands should work regardless of capitalization or surrounding whitespace. Only the attack command should trigger a combat turn. Attacking in an empty room should display a message without changing the player's state.
+
+The game should display room descriptions, movement results, dice rolls, attack results, damage, remaining health, collected loot, and victory or defeat messages when appropriate.
+
+**Code Requirements and Constraints**
+Organize the code into clear functions for the main game loop, movement, room handling, combat, dice rolls, loot, and input validation.
+Use only the Python standard library for gameplay.
+Do not use eval(), exec(), system commands, or external APIs.
+Do not collect personal information or permanently store player data.
+Do not include graphics, multiplayer, character classes, online features, or the full Dungeons & Dragons ruleset.
+Keep the code simple, readable, and easy to test.
+
+**Verification Requirements**
+Provide the complete Python game source code, a README containing instructions for running the game, and a separate pytest test suite.
+
+Design the random number functions so that dice rolls and loot rolls can be controlled during automated testing.
+
+Include tests covering valid and invalid movement, room inspection, dice ranges, successful and missed attacks, attack boundaries, enemy attacks, successful and unsuccessful loot drops, invalid commands, empty input, restricted movement, player defeat, enemy defeat, victory, quitting, and player information.
+
+Explain any assumptions, limitations, or potential security concerns. Do not claim that tests have passed unless they have actually been executed.
