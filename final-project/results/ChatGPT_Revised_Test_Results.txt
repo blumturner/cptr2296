@@ -1,74 +1,9 @@
-PS C:\Users\blumt\cptr2296\final-project\chatgpt_version\original>python dungeon.py
-Welcome to Dungeon Adventure! Type help for commands.
-Entrance: A cold stone entrance.
-No living enemies.
-Directions: north
-> status
-Health: 20 | Location: Entrance
-> look
-Entrance: A cold stone entrance.
-No living enemies.
-Directions: north
-> west
-You cannot move in that direction.
-> abc
-Invalid or empty command. Type help for commands.
-> north
-You move north to Main Hall.
-Main Hall: A torchlit hall.
-Enemy: goblin (8 HP)
-Directions: south, west, east, north
-> south
-You cannot leave while an enemy is alive.
-> attack
-Player rolls d20: 9
-Player misses.
-goblin health: 8
-goblin rolls d20: 20
-goblin hits! d6: 5 damage.
-Player health: 15
-> inventory
-Inventory: empty
-> attack
-Player rolls d20: 6
-Player misses.
-goblin health: 8
-goblin rolls d20: 18
-goblin hits! d6: 4 damage.
-Player health: 11
-> attack
-Player rolls d20: 2
-Player misses.
-goblin health: 8
-goblin rolls d20: 18
-goblin hits! d6: 2 damage.
-Player health: 9
-> attack
-Player rolls d20: 1
-Player misses.
-goblin health: 8
-goblin rolls d20: 8
-goblin misses.
-Player health: 9
-> attack
-Player rolls d20: 1
-Player misses.
-goblin health: 8
-goblin rolls d20: 16
-goblin hits! d6: 4 damage.
-Player health: 5
-> attack
-Player rolls d20: 11
-Player hits! d6: 4 damage.
-goblin health: 4
-goblin rolls d20: 18
-goblin hits! d6: 6 damage.
-Player health: 0
-Defeat! You died in the dungeon.                                  python -m pytest -vcptr2296\final-project\chatgpt_version\original> 
+
+PS C:\Users\blumt\cptr2296\final-project\chatgpt_version\revised> python -m pytest -v
 ====================== test session starts =======================
 platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Python314\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\blumt\cptr2296\final-project\chatgpt_version\original
+rootdir: C:\Users\blumt\cptr2296\final-project\chatgpt_version\revised
 plugins: platformdirs-4.14.9, cov-7.1.0
 collected 44 items                                                
 
@@ -117,10 +52,10 @@ test_dungeon.py::test_quit PASSED                           [ 95%]
 test_dungeon.py::test_main_loop PASSED                      [ 97%]
 test_dungeon.py::test_eof PASSED                            [100%]
 
-======================= 44 passed in 0.28s =======================
-PS C:\Users\blumt\cptr2296\final-project\chatgpt_version\original>
+======================= 44 passed in 0.41s =======================
+PS C:\Users\blumt\cptr2296\final-project\chatgpt_version\revised> 
 
-PS C:\Users\blumt\cptr2296\final-project> python -m pytest acceptance_tests/test_chatgpt_acceptance.py -v
+
 ====================== test session starts =======================
 platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Python314\python.exe
 cachedir: .pytest_cache
@@ -147,54 +82,25 @@ acceptance_tests/test_chatgpt_acceptance.py::test_16_victory PASSED [ 88%]
 acceptance_tests/test_chatgpt_acceptance.py::test_17_quit PASSED [ 94%]
 acceptance_tests/test_chatgpt_acceptance.py::test_18_player_information PASSED [100%]
 
-======================= 18 passed in 0.19s =======================
+======================= 18 passed in 0.18s =======================
 PS C:\Users\blumt\cptr2296\final-project> 
-
-
-PS C:\Users\blumt\cptr2296\final-project\chatgpt_version\original>python -m bandit dungeon.py
-[main]  INFO    profile include tests: None
-[main]  INFO    profile exclude tests: None
-[main]  INFO    cli include tests: None
-[main]  INFO    cli exclude tests: None
-[main]  INFO    running on Python 3.14.4
-Run started:2026-12-08 23:59:21.914074+00:00
-
-Test results:
->> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
-   Severity: Low   Confidence: High
-   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
-   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
-   Location: .\dungeon.py:40:11
-39      def roll_dice(sides):
-40          return random.randint(1, sides)
-41
-
---------------------------------------------------
->> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
-   Severity: Low   Confidence: High
-   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
-   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
-   Location: .\dungeon.py:44:11
-43      def roll_loot():
-44          return random.randint(1, 100)
-45
 
 --------------------------------------------------
 
 Code scanned:
-        Total lines of code: 129
+        Total lines of code: 323
         Total lines skipped (#nosec): 0
 
 Run metrics:
         Total issues (by severity):
                 Undefined: 0
-                Low: 2
+                Low: 43
                 Medium: 0
                 High: 0
         Total issues (by confidence):
                 Undefined: 0
                 Low: 0
                 Medium: 0
-                High: 2
+                High: 43
 Files skipped (0):
-PS C:\Users\blumt\cptr2296\final-project\chatgpt_version\original>
+PS C:\Users\blumt\cptr2296\final-project\chatgpt_version\revised> 

@@ -1,0 +1,253 @@
+PS C:\Users\blumt\cptr2296\final-project\claude_version\original> python dungeon.py
+Welcome to the Dungeon! Find the exit and escape alive.
+Type 'help' for commands.
+
+== Entrance ==
+A damp stone chamber. Torchlight flickers on the walls.
+Contents: nothing of interest.
+Exits: north
+> status
+Health: 20/20
+Location: Entrance
+> look
+== Entrance ==
+A damp stone chamber. Torchlight flickers on the walls.
+Contents: nothing of interest.
+Exits: north
+> inventory
+Your inventory is empty.
+> help
+Commands:
+  north, south, east, west - move between rooms
+  look      - describe the current room
+  attack    - attack an enemy in the room
+  inventory - show collected loot
+  status    - show your health and location
+  help      - show this list
+  quit      - exit the game
+> west
+You can't go west from here.
+> abc
+Unknown command 'abc'. Type 'help' for a list.
+> north
+You walk north.
+== Main Hall ==
+A vast hall with cracked pillars and a high vaulted ceiling.
+Contents: a goblin (8 health) blocks the way!
+Exits: north, south, east, west
+> south
+The goblin blocks your way! Defeat it before leaving.
+> attack
+You swing at the goblin and roll 19 on the d20.
+Hit! You roll 3 on the d6 and deal 3 damage.
+The goblin has 5 health left.
+The goblin attacks and rolls 2 on the d20.
+It misses!
+You have 20 health remaining.
+> attack
+You swing at the goblin and roll 6 on the d20.
+Miss! Your attack does no damage.
+The goblin attacks and rolls 7 on the d20.
+It misses!
+You have 20 health remaining.
+> attack
+You swing at the goblin and roll 14 on the d20.
+Hit! You roll 1 on the d6 and deal 1 damage.
+The goblin has 4 health left.
+The goblin attacks and rolls 11 on the d20.
+It hits! You take 1 damage.
+You have 19 health remaining.
+> status
+Health: 19/20
+Location: Main Hall
+> attack
+You swing at the goblin and roll 20 on the d20.
+Hit! You roll 3 on the d6 and deal 3 damage.
+The goblin has 1 health left.
+The goblin attacks and rolls 13 on the d20.
+It hits! You take 3 damage.
+You have 16 health remaining.
+> attack
+You swing at the goblin and roll 10 on the d20.
+Hit! You roll 1 on the d6 and deal 1 damage.
+The goblin has 0 health left.
+You defeated the goblin!
+Loot roll: 66 (need 50 or lower).
+The goblin dropped nothing.
+> north
+You walk north.
+== Exit ==
+Daylight spills through an open archway. Freedom!
+Contents: nothing of interest.
+Exits: south
+You escaped the dungeon alive. VICTORY!
+PS C:\Users\blumt\cptr2296\final-project\claude_version\original>
+
+
+
+PS C:\Users\blumt\cptr2296\final-project\claude_version\original> python -m pytest -v
+====================== test session starts =======================
+platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\blumt\cptr2296\final-project\claude_version\original
+plugins: platformdirs-4.14.9, cov-7.1.0
+collected 65 items                                                
+
+test_dungeon.py::test_initial_state PASSED                  [  1%]
+test_dungeon.py::test_room_connections_match_spec PASSED    [  3%]
+test_dungeon.py::test_all_connections_work_in_both_directions PASSED [  4%]
+test_dungeon.py::test_dice_ranges PASSED                    [  6%]
+test_dungeon.py::test_dice_can_reach_both_ends PASSED       [  7%]
+test_dungeon.py::test_valid_movement PASSED                 [  9%]
+test_dungeon.py::test_invalid_direction_leaves_state_unchanged PASSED [ 10%]
+test_dungeon.py::test_side_rooms_and_return[west-Storage] PASSED [ 12%]
+test_dungeon.py::test_side_rooms_and_return[east-Crypt] PASSED [ 13%]
+test_dungeon.py::test_cannot_leave_room_with_living_enemy PASSED [ 15%]
+test_dungeon.py::test_cannot_leave_crypt_with_living_skeleton PASSED [ 16%]
+test_dungeon.py::test_can_leave_after_enemy_defeated PASSED [ 18%]
+test_dungeon.py::test_look_in_entrance PASSED               [ 20%]
+test_dungeon.py::test_look_shows_living_enemy_and_exits PASSED [ 21%]
+test_dungeon.py::test_look_shows_defeated_enemy PASSED      [ 23%]
+test_dungeon.py::test_successful_attack_deals_damage PASSED [ 24%]
+test_dungeon.py::test_missed_attack_deals_no_damage_and_enemy_still_attacks PASSED [ 26%]
+test_dungeon.py::test_player_attack_boundary[1-False] PASSED [ 27%]
+test_dungeon.py::test_player_attack_boundary[9-False] PASSED [ 29%]
+test_dungeon.py::test_player_attack_boundary[10-True] PASSED [ 30%]
+test_dungeon.py::test_player_attack_boundary[20-True] PASSED [ 32%]
+test_dungeon.py::test_damage_range_boundaries[1] PASSED     [ 33%]
+test_dungeon.py::test_damage_range_boundaries[6] PASSED     [ 35%]
+test_dungeon.py::test_enemy_attack_boundary[9-False] PASSED [ 36%]
+test_dungeon.py::test_enemy_attack_boundary[10-True] PASSED [ 38%]
+test_dungeon.py::test_enemy_does_not_attack_when_killed PASSED [ 40%]
+test_dungeon.py::test_player_health_never_below_zero PASSED [ 41%]
+test_dungeon.py::test_enemy_health_never_below_zero PASSED  [ 43%]
+test_dungeon.py::test_goblin_defeat_with_loot PASSED        [ 44%]
+test_dungeon.py::test_goblin_defeat_without_loot PASSED     [ 46%]
+test_dungeon.py::test_skeleton_drops_silver_ring PASSED     [ 47%]
+test_dungeon.py::test_skeleton_no_loot PASSED               [ 49%]
+test_dungeon.py::test_defeated_enemy_cannot_be_attacked_or_drop_loot_again PASSED [ 50%]
+test_dungeon.py::test_defeated_enemy_does_not_respawn PASSED [ 52%]
+test_dungeon.py::test_attack_in_empty_room_changes_nothing PASSED [ 53%]
+test_dungeon.py::test_player_defeat PASSED                  [ 55%]
+test_dungeon.py::test_commands_ignored_after_defeat PASSED  [ 56%]
+test_dungeon.py::test_victory_by_reaching_exit PASSED       [ 58%]
+test_dungeon.py::test_full_playthrough PASSED               [ 60%]
+test_dungeon.py::test_quit PASSED                           [ 61%]
+test_dungeon.py::test_empty_input[] PASSED                  [ 63%]
+test_dungeon.py::test_empty_input[   ] PASSED               [ 64%]
+test_dungeon.py::test_empty_input[\t] PASSED                [ 66%]
+test_dungeon.py::test_empty_input[\n] PASSED                [ 67%]
+test_dungeon.py::test_invalid_commands[dance] PASSED        [ 69%]
+test_dungeon.py::test_invalid_commands[north east] PASSED   [ 70%]
+test_dungeon.py::test_invalid_commands[go north] PASSED     [ 72%]
+test_dungeon.py::test_invalid_commands[attack!] PASSED      [ 73%]
+test_dungeon.py::test_invalid_commands[12345] PASSED        [ 75%]
+test_dungeon.py::test_invalid_commands[\x1b[A] PASSED       [ 76%]
+test_dungeon.py::test_case_and_whitespace_insensitive[NORTH] PASSED [ 78%]
+test_dungeon.py::test_case_and_whitespace_insensitive[  north  ] PASSED [ 80%]
+test_dungeon.py::test_case_and_whitespace_insensitive[NoRtH] PASSED [ 81%]
+test_dungeon.py::test_case_and_whitespace_insensitive[\tnorth\n] PASSED [ 83%]
+test_dungeon.py::test_attack_command_is_case_insensitive PASSED [ 84%]
+test_dungeon.py::test_only_attack_triggers_combat PASSED    [ 86%]
+test_dungeon.py::test_normalize_and_validate_helpers PASSED [ 87%]
+test_dungeon.py::test_status PASSED                         [ 89%]
+test_dungeon.py::test_status_reflects_changes PASSED        [ 90%]
+test_dungeon.py::test_inventory_empty_and_filled PASSED     [ 92%]
+test_dungeon.py::test_help_lists_all_commands PASSED        [ 93%]
+test_dungeon.py::test_game_loop_quit PASSED                 [ 95%]
+test_dungeon.py::test_game_loop_survives_bad_input_then_quits PASSED [ 96%]
+test_dungeon.py::test_game_loop_handles_eof_as_quit PASSED  [ 98%]
+test_dungeon.py::test_game_loop_handles_ctrl_c_as_quit PASSED [100%]
+
+======================= 65 passed in 0.35s =======================
+PS C:\Users\blumt\cptr2296\final-project\claude_version\original> 
+
+
+PS C:\Users\blumt\cptr2296\final-project> python -m pytest acceptance_tests/test_claude_acceptance.py -v
+====================== test session starts =======================
+platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\blumt\cptr2296\final-project
+plugins: platformdirs-4.14.9, cov-7.1.0
+collected 18 items                                                
+
+acceptance_tests/test_claude_acceptance.py::test_01_valid_movement PASSED [  5%]
+acceptance_tests/test_claude_acceptance.py::test_02_invalid_movement PASSED [ 11%]
+acceptance_tests/test_claude_acceptance.py::test_03_room_inspection PASSED [ 16%]
+acceptance_tests/test_claude_acceptance.py::test_04_dice_ranges PASSED [ 22%]
+acceptance_tests/test_claude_acceptance.py::test_05_successful_attack PASSED [ 27%]
+acceptance_tests/test_claude_acceptance.py::test_06_missed_attack PASSED [ 33%]
+acceptance_tests/test_claude_acceptance.py::test_07_attack_boundary PASSED [ 38%]
+acceptance_tests/test_claude_acceptance.py::test_08_enemy_attack PASSED [ 44%]
+acceptance_tests/test_claude_acceptance.py::test_09_successful_loot PASSED [ 50%]
+acceptance_tests/test_claude_acceptance.py::test_10_unsuccessful_loot PASSED [ 55%]
+acceptance_tests/test_claude_acceptance.py::test_11_invalid_input PASSED [ 61%]
+acceptance_tests/test_claude_acceptance.py::test_12_empty_input PASSED [ 66%]
+acceptance_tests/test_claude_acceptance.py::test_13_restricted_movement PASSED [ 72%]
+acceptance_tests/test_claude_acceptance.py::test_14_player_defeat PASSED [ 77%]
+acceptance_tests/test_claude_acceptance.py::test_15_enemy_defeat PASSED [ 83%]
+acceptance_tests/test_claude_acceptance.py::test_16_victory PASSED [ 88%]
+acceptance_tests/test_claude_acceptance.py::test_17_quit PASSED [ 94%]
+acceptance_tests/test_claude_acceptance.py::test_18_player_information PASSED [100%]
+
+======================= 18 passed in 0.19s =======================
+PS C:\Users\blumt\cptr2296\final-project> 
+
+
+PS C:\Users\blumt\cptr2296\final-project\claude_version\original> python -m bandit dungeon.py
+[main]  INFO    profile include tests: None
+[main]  INFO    profile exclude tests: None
+[main]  INFO    cli include tests: None
+[main]  INFO    cli exclude tests: None
+[main]  INFO    running on Python 3.14.4
+Run started:2026-12-09 23:22:04.929321+00:00
+
+Test results:
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\dungeon.py:74:11
+73          """Roll a twenty-sided die (1-20)."""
+74          return random.randint(1, 20)
+75
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\dungeon.py:79:11
+78          """Roll a six-sided die (1-6)."""
+79          return random.randint(1, 6)
+80
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: .\dungeon.py:84:11
+83          """Roll the loot die (1-100)."""
+84          return random.randint(1, 100)
+85
+
+--------------------------------------------------
+
+Code scanned:
+        Total lines of code: 231
+        Total lines skipped (#nosec): 0
+
+Run metrics:
+        Total issues (by severity):
+                Undefined: 0
+                Low: 3
+                Medium: 0
+                High: 0
+        Total issues (by confidence):
+                Undefined: 0
+                Low: 0
+                Medium: 0
+                High: 3
+Files skipped (0):
+PS C:\Users\blumt\cptr2296\final-project\claude_version\original> 

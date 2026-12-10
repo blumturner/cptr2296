@@ -1,0 +1,121 @@
+PS C:\Users\blumt\cptr2296\final-project\chatgpt_version\original>python dungeon.py
+Welcome to Dungeon Adventure! Type help for commands.
+Entrance: A cold stone entrance.
+No living enemies.
+Directions: north
+> status
+Health: 20 | Location: Entrance
+> look
+Entrance: A cold stone entrance.
+No living enemies.
+Directions: north
+> west
+You cannot move in that direction.
+> abc
+Invalid or empty command. Type help for commands.
+> north
+You move north to Main Hall.
+Main Hall: A torchlit hall.
+Enemy: goblin (8 HP)
+Directions: south, west, east, north
+> south
+You cannot leave while an enemy is alive.
+> attack
+Player rolls d20: 9
+Player misses.
+goblin health: 8
+goblin rolls d20: 20
+goblin hits! d6: 5 damage.
+Player health: 15
+> inventory
+Inventory: empty
+> attack
+Player rolls d20: 6
+Player misses.
+goblin health: 8
+goblin rolls d20: 18
+goblin hits! d6: 4 damage.
+Player health: 11
+> attack
+Player rolls d20: 2
+Player misses.
+goblin health: 8
+goblin rolls d20: 18
+goblin hits! d6: 2 damage.
+Player health: 9
+> attack
+Player rolls d20: 1
+Player misses.
+goblin health: 8
+goblin rolls d20: 8
+goblin misses.
+Player health: 9
+> attack
+Player rolls d20: 1
+Player misses.
+goblin health: 8
+goblin rolls d20: 16
+goblin hits! d6: 4 damage.
+Player health: 5
+> attack
+Player rolls d20: 11
+Player hits! d6: 4 damage.
+goblin health: 4
+goblin rolls d20: 18
+goblin hits! d6: 6 damage.
+Player health: 0
+Defeat! You died in the dungeon.                                  python -m pytest -vcptr2296\final-project\chatgpt_version\original> 
+====================== test session starts =======================
+platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\blumt\cptr2296\final-project\chatgpt_version\original
+plugins: platformdirs-4.14.9, cov-7.1.0
+collected 44 items                                                
+
+test_dungeon.py::test_initial_state PASSED                  [  2%]
+test_dungeon.py::test_connections PASSED                    [  4%]
+test_dungeon.py::test_valid_movement PASSED                 [  6%]
+test_dungeon.py::test_invalid_input_preserves_state[south] PASSED [  9%]
+test_dungeon.py::test_invalid_input_preserves_state[east] PASSED [ 11%]
+test_dungeon.py::test_invalid_input_preserves_state[west] PASSED [ 13%]
+test_dungeon.py::test_invalid_input_preserves_state[jump] PASSED [ 15%]
+test_dungeon.py::test_invalid_input_preserves_state[] PASSED [ 18%]
+test_dungeon.py::test_invalid_input_preserves_state[   ] PASSED [ 20%]
+test_dungeon.py::test_invalid_input_preserves_state[north east] PASSED [ 22%]
+test_dungeon.py::test_look PASSED                           [ 25%]
+test_dungeon.py::test_dice_range[False-6] PASSED            [ 27%]
+test_dungeon.py::test_dice_range[False-20] PASSED           [ 29%]
+test_dungeon.py::test_dice_range[True-6] PASSED             [ 31%]
+test_dungeon.py::test_dice_range[True-20] PASSED            [ 34%]
+test_dungeon.py::test_loot_range[1] PASSED                  [ 36%]
+test_dungeon.py::test_loot_range[100] PASSED                [ 38%]
+test_dungeon.py::test_attack_boundary[1-0] PASSED           [ 40%]
+test_dungeon.py::test_attack_boundary[9-0] PASSED           [ 43%]
+test_dungeon.py::test_attack_boundary[10-6] PASSED          [ 45%]
+test_dungeon.py::test_attack_boundary[20-6] PASSED          [ 47%]
+test_dungeon.py::test_both_hit PASSED                       [ 50%]
+test_dungeon.py::test_enemy_attacks_after_miss PASSED       [ 52%]
+test_dungeon.py::test_enemy_misses PASSED                   [ 54%]
+test_dungeon.py::test_enemy_defeat_and_loot[1-Main Hall-gold coin] PASSED [ 56%]
+test_dungeon.py::test_enemy_defeat_and_loot[1-Crypt-silver ring] PASSED [ 59%]
+test_dungeon.py::test_enemy_defeat_and_loot[50-Main Hall-gold coin] PASSED [ 61%]
+test_dungeon.py::test_enemy_defeat_and_loot[50-Crypt-silver ring] PASSED [ 63%]
+test_dungeon.py::test_enemy_defeat_and_loot[51-Main Hall-gold coin] PASSED [ 65%]
+test_dungeon.py::test_enemy_defeat_and_loot[51-Crypt-silver ring] PASSED [ 68%]
+test_dungeon.py::test_enemy_defeat_and_loot[100-Main Hall-gold coin] PASSED [ 70%]
+test_dungeon.py::test_enemy_defeat_and_loot[100-Crypt-silver ring] PASSED [ 72%]
+test_dungeon.py::test_restricted_movement[north] PASSED     [ 75%]
+test_dungeon.py::test_restricted_movement[south] PASSED     [ 77%]
+test_dungeon.py::test_restricted_movement[east] PASSED      [ 79%]
+test_dungeon.py::test_restricted_movement[west] PASSED      [ 81%]
+test_dungeon.py::test_empty_room_attack PASSED              [ 84%]
+test_dungeon.py::test_defeat PASSED                         [ 86%]
+test_dungeon.py::test_victory PASSED                        [ 88%]
+test_dungeon.py::test_information PASSED                    [ 90%]
+test_dungeon.py::test_empty_inventory PASSED                [ 93%]
+test_dungeon.py::test_quit PASSED                           [ 95%]
+test_dungeon.py::test_main_loop PASSED                      [ 97%]
+test_dungeon.py::test_eof PASSED                            [100%]
+
+======================= 44 passed in 0.28s =======================
+PS C:\Users\blumt\cptr2296\final-project\chatgpt_version\original>
